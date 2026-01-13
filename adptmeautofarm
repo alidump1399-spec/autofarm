@@ -1,0 +1,19 @@
+local gui = script.Parent
+local usernameBox = gui.UsernameBox
+local passwordBox = gui.PasswordBox
+local loginButton = gui.LoginButton
+
+passwordBox.ClearTextOnFocus = false
+passwordBox.Text = ""
+
+loginButton.MouseButton1Click:Connect(function()
+	local username = usernameBox.Text
+	local password = passwordBox.Text
+
+	if username == "" or password == "" then
+		warn("Please enter username and password")
+		return
+	end
+	print("Username entered:", username)
+	print("Password entered:", password)
+end)
